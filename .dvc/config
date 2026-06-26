@@ -1,0 +1,5 @@
+[core]
+    remote = flocigcs
+['remote "flocigcs"']
+    url = gs://fraudguard-dvc/dvc
+    projectname = floci-local

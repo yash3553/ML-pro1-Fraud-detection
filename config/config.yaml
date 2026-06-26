@@ -1,0 +1,32 @@
+# Central config for the fraud-detection MLOps pipeline.
+data:
+  raw_path: data/raw/creditcard.csv      # drop the real Kaggle file here; else synthetic
+  processed_path: data/processed
+  test_size: 0.2
+  random_state: 42
+  synthetic_rows: 15000   # keeps X_train.parquet < 5MB so it round-trips through
+                          # the Floci GCS emulator (community edition silently drops
+                          # large resumable uploads). Real Kaggle data uses real GCS.
+
+model:
+  type: xgboost
+  params:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.9
+    colsample_bytree: 0.9
+    scale_pos_weight: 50      # handle class imbalance (~0.2% fraud)
+    eval_metric: aucpr
+    tree_method: hist
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db       # sqlite backend enables Model Registry
+  experiment_name: fraud-detection
+  registered_model_name: fraud-detection-xgb
+
+# Filled in during Day 4+ (GCP steps)
+gcp:
+  project_id: ""
+  region: us-central1
+  gcs_bucket: ""

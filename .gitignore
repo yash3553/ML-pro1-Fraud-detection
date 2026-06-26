@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Data & models (DVC-tracked)
+data/raw/
+data/processed/
+models/
+*.parquet
+*.joblib
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# DVC
+/.dvc/cache
+/.dvc/tmp
+
+# Secrets / GCP
+.env
+*-sa-key.json
+service-account*.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+/models
+/mlruns

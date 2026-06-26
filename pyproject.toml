@@ -1,0 +1,43 @@
+[tool.poetry]
+name = "fraud-detection-platform"
+version = "0.1.0"
+description = "End-to-end MLOps fraud-detection pipeline on GCP Vertex AI"
+authors = ["Yashwanth GN <yashwanth.gn@digibull.ai>"]
+readme = "README.md"
+packages = [{ include = "fraud_detection", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+pandas = "^2.2"
+numpy = ">=1.26,<2.1"
+scikit-learn = "^1.5"
+xgboost = "^2.1"
+mlflow = "^2.16"
+pyarrow = "^17.0"
+joblib = "^1.4"
+pyyaml = "^6.0"
+matplotlib = "^3.9"
+seaborn = "^0.13"
+
+[tool.poetry.group.gcp]
+optional = true
+
+[tool.poetry.group.gcp.dependencies]
+dvc = { extras = ["gs"], version = "^3.55" }
+google-cloud-storage = "^2.18"
+google-cloud-aiplatform = "^1.70"
+kfp = "^2.9"
+evidently = ">=0.4.40,<0.5"
+bentoml = "^1.3"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+ruff = "^0.6"
+
+[tool.poetry.scripts]
+prepare-data = "fraud_detection.data:main"
+train = "fraud_detection.train:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
